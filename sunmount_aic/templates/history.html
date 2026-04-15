@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>History</h2>
+<form method="get" class="inline">
+  <select name="workflow_type">
+    <option value="">All</option>
+    <option value="sales" {% if workflow_type == "sales" %}selected{% endif %}>Sales</option>
+    <option value="purchases" {% if workflow_type == "purchases" %}selected{% endif %}>Purchases</option>
+    <option value="manufacturing" {% if workflow_type == "manufacturing" %}selected{% endif %}>Manufacturing</option>
+  </select>
+  <button type="submit">Filter</button>
+  <a class="button" href="/history/export.csv{% if workflow_type %}?workflow_type={{ workflow_type }}{% endif %}">Export CSV</a>
+</form>
+<table>
+  <thead><tr><th>Timestamp</th><th>Entity</th><th>ID</th><th>Workflow</th><th>Status</th></tr></thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+      <td>{{ row.entity_type }}</td>
+      <td>{{ row.entity_id }}</td>
+      <td>{{ row.workflow_type }}</td>
+      <td><span class="tag">{{ row.status }}</span></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,68 @@
+
+
+=== PAGE 1 ===
+
+Hackathon Problem Statement
+Inventory Management System
+Streamlining Procurement, Sales, and Manufacturing for SMEs
+Background & Introduction
+Small and medium-sized businesses that deal with product sales, procurement, and basic man-
+ufacturing processes often struggle with fragmented inventory tracking systems. Many rely on
+spreadsheets, disconnected tools, or manual record-keeping to manage stock, purchase orders,
+sales dispatches, and work-in-progress (WIP) manufacturing activities.
+These approaches create operational inefficiencies, increase the risk of stock inaccuracies,
+delay order processing, and limit visibility into real-time inventory status. As businesses scale
+and transaction volumes grow, managing inventory across purchasing, sales, and manufactur-
+ing workflows becomes increasingly complex. Without a centralized system, teams find it dif-
+ficult to maintain accurate stock levels, track order progress, or analyze historical operational
+data.
+To address these challenges, there is a need for a modern, centralized Inventory Manage-
+ment System that can streamline business operations and provide real-time visibility into in-
+ventory and order workflows.
+Objectives
+The objective of this challenge is to design and develop a cloud-connected inventory manage-
+ment application that helps businesses efficiently manage their products, orders, and manu-
+facturing processes through an intuitive interface.
+Key Operational Workflows
+The proposed system should support the following core functionalities:
+– Inventory Management: Maintain a structured database of products with attributes such
+as product code, name, description, weight, price, quantity, and last updated timestamp.
+The system should automatically update inventory levels based on operational events
+(sales, purchases, and manufacturing).
+– Order Processing: Enable seamless handling of both sales orders and purchase orders.
+The platform should allow users to add multiple products to an order , track order stages
+(quotation, packing, dispatch, completion), and maintain transaction history.
+– Manufacturing (WIP) Tracking: Provide functionality to track manufacturing batches,
+including raw materials used, outputs generated, and process status.
+– Order History and Reporting: Offer filtered views of past transactions across sales, pur-
+chases, and manufacturing processes for easy review.
+1
+
+=== PAGE 2 ===
+
+– User Interface and Accessibility: Feature a clean, modern interface inspired by enter-
+prise tools, accessible via web or desktop, providing a structured dashboard and dynamic
+forms.
+Deliverables
+Participants are required to submit the following items:
+1. Working Application
+– A functional prototype or implementation of the proposed system.
+– Demonstration of the core workflows outlined in the objectives.
+2. Code Repository
+– A GitHub repository link, or
+– A Google Drive link containing the full source code.
+3. Project Documentation (1–2 Pages)
+A brief document explaining:
+– Overview of the system and key features implemented.
+– Architecture or technology stack used.
+– How the system addresses the specific problem statement.
+– Instructions to run or access the application.
+4. Participant Details
+– Full name of the participant/team.
+– Email ID (mandatory) to be used for any further queries or clarifications regarding the
+application and its implementation.
+Submission Guidelines
+All submissions should be organized clearly and accessible through the provided links. Incom-
+plete or inaccessible submissions may not be considered for evaluation.
+Note: The detailed system requirement sheet is attached with this document for your reference.
+2

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Partners (Customer/Supplier Auto-Fill Source)</h2>
+<form method="post" class="panel">
+  <h3>Add / Update Partner</h3>
+  <div class="grid">
+    <input name="partner_id" placeholder="Partner ID" required />
+    <select name="partner_type">
+      <option value="customer">Customer</option>
+      <option value="supplier">Supplier</option>
+    </select>
+    <input name="name" placeholder="Name" required />
+    <input name="email" placeholder="Email" />
+    <input name="phone" placeholder="Phone" />
+    <input name="address" placeholder="Address" />
+  </div>
+  <button type="submit">Save Partner</button>
+</form>
+<table>
+  <thead><tr><th>ID</th><th>Type</th><th>Name</th><th>Email</th><th>Phone</th></tr></thead>
+  <tbody>
+    {% for partner in partners %}
+    <tr>
+      <td>{{ partner.partner_id }}</td>
+      <td>{{ partner.partner_type.value }}</td>
+      <td>{{ partner.name }}</td>
+      <td>{{ partner.email }}</td>
+      <td>{{ partner.phone }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

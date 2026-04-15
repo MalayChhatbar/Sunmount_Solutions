@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Manufacturing (WIP)</h2>
+<div class="split">
+  <section class="panel">
+    <h3>Start Batch</h3>
+    <form method="post" action="/manufacturing/start" id="wip-start-form">
+      <input name="batch_number" placeholder="Batch Number" required />
+      <input name="notes" placeholder="Notes" />
+      <div id="raw-lines"></div>
+      <button type="button" onclick="addRawLine()">+ Add Raw Material</button>
+      <input type="hidden" name="raw_materials_json" id="raw_materials_json" />
+      <button type="submit">Start Batch</button>
+    </form>
+  </section>
+  <section class="panel">
+    <h3>Batch List</h3>
+    <table>
+      <thead><tr><th>Batch</th><th>Status</th><th>Start</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for batch in batches %}
+        <tr>
+          <td>{{ batch.batch_number }}</td>
+          <td><span class="tag">{{ batch.status.value }}</span></td>
+          <td>{{ batch.start_date.strftime("%Y-%m-%d %H:%M") }}</td>
+          <td>
+            {% if batch.status.value == "in_progress" %}
+            <form method="post" action="/manufacturing/{{ batch.batch_number }}/complete" class="inline complete-form">
+              <input name="notes" placeholder="Completion note" />
+              <input type="text" name="outputs_json" placeholder='[{"product_code":"X","quantity":10}]' required />
+              <button type="submit">Complete</button>
+            </form>
+            {% else %}
+            Completed
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+<script>
+window.PRODUCT_CODES = [{% for p in products %}"{{ p.product_code }}"{% if not loop.last %},{% endif %}{% endfor %}];
+</script>
+{% endblock %}
+

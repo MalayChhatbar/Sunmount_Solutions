@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Orders</h2>
+<div class="split">
+  <section class="list panel">
+    <h3>Order List</h3>
+    <input id="order-search" placeholder="Search by ID/partner/type" />
+    <div class="list-items" id="order-list">
+      {% for order in orders %}
+      <a class="list-item {% if selected_order and order.order_id == selected_order.order_id %}selected{% endif %}"
+         href="/orders/{{ order.order_id }}">
+        <strong>#{{ order.order_id }}</strong>
+        <span>{{ order.order_type.value }} | {{ order.partner_id }}</span>
+        <span class="tag">{{ order.stage.value }}</span>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="detail panel">
+    <h3>Create Order (Unlimited Product Rows)</h3>
+    <form method="post" id="order-form">
+      <div class="grid">
+        <select name="order_type">
+          <option value="sale">Sale</option>
+          <option value="purchase">Purchase</option>
+        </select>
+        <select name="partner_id">
+          {% for partner in partners %}
+          <option value="{{ partner.partner_id }}">{{ partner.partner_id }} - {{ partner.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <textarea name="notes" placeholder="Notes"></textarea>
+      <div id="order-lines"></div>
+      <button type="button" onclick="addOrderLine()">+ Add Product</button>
+      <input type="hidden" name="items_json" id="items_json" />
+      <button type="submit">Create Order</button>
+    </form>
+    {% if selected_order %}
+    <hr />
+    <h3>Selected Order #{{ selected_order.order_id }}</h3>
+    <p>Type: {{ selected_order.order_type.value }} | Partner: {{ selected_order.partner_id }}</p>
+    <p>Stage: <span class="tag">{{ selected_order.stage.value }}</span></p>
+    <table>
+      <thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th></tr></thead>
+      <tbody>
+        {% for item in selected_items %}
+        <tr>
+          <td>{{ item.product_code }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ format_inr(item.unit_price) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <form method="post" action="/orders/{{ selected_order.order_id }}/stage">
+      <div class="grid">
+        <select name="stage">
+          {% for s in stages %}
+          <option value="{{ s.value }}">{{ s.value }}</option>
+          {% endfor %}
+        </select>
+        <input name="notes" placeholder="Stage Note" />
+      </div>
+      <button type="submit">Move to Next Stage</button>
+    </form>
+    {% endif %}
+  </section>
+</div>
+<script>
+window.PRODUCT_CODES = [{% for p in products %}"{{ p.product_code }}"{% if not loop.last %},{% endif %}{% endfor %}];
+</script>
+{% endblock %}
+

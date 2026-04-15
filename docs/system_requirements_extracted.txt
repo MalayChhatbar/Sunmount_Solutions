@@ -1,0 +1,89 @@
+Software Requirements Specification (SRS)
+Inventory Management System
+For Internal Use Only
+1. Introduction
+1.1 Purpose
+The system is an internal inventory management solution supporting sales, purchases, and manufacturing workflows. It includes a desktop app (Windows) and web interface, hosted on the cloud, with a focus on handling high-volume transactions and a streamlined UI.
+1.2 Scope
+This inventory management system will be developed using TypeScript for the backend, ensuring robust, type-safe, and maintainable server-side logic. The system is intended to serve businesses seeking to automate and digitize their inventory processes, with features including real-time inventory tracking, user role management, transaction logging, and reporting capabilities. The solution will be accessible via a web interface, supporting cross-platform usage and integration with other business tools as needed.
+Platforms: Desktop app (Windows 10+) + responsive web interface.
+Users: Max 5 concurrent users with a single shared login.
+Hosting: Cloud-based (e.g., AWS, Azure).
+2. System Features
+2.1 Inventory Management
+Database Structure:
+Products: Code, name, description, weight, price (₹), quantity, last updated.
+Orders: Unified structure for quotations, packing, dispatch, and history (see Database Schema).
+Inventory Updates:
+Sales Dispatch: Deduct quantity.
+Purchase Completion: Add quantity.
+WIP Start: Deduct raw materials.
+WIP Completion: Add output.
+2.2 Order Processing
+Sales Orders:
+Unlimited Products: Forms allow adding unlimited products per order.
+Customer Auto-Fill: Enter customer ID to fetch details.
+Quotation → Packing → Dispatch → History.
+Purchase Orders:
+Supplier Auto-Fill: Enter supplier ID to fetch details.
+Quotations Received → Paid/Unpaid (Status) → Order Completion → History.
+2.3 Manufacturing (WIP)
+Batch Tracking: Input batch number, raw materials, and output.
+WIP List: Edit, remove, or mark processes as completed.
+2.4 Order History
+Filters: Separate views for purchases, sales, and manufacturing.
+Export: Export to CSV/PDF (optional).
+3. User Interface Requirements
+UI Reference: Clean, modern design inspired by enterprise inventory tools (e.g., Zoho Inventory).
+3.1 Key UI Components
+Dashboard:
+Summary cards for total inventory value, pending orders, and WIP status.
+Quick access to sales, purchases, and manufacturing modules.
+Sidebar Navigation: Modules for Products, Sales, Purchases, Manufacturing, and History.
+Dynamic Forms:
+Auto-fill product/customer/supplier details on code/ID entry.
+Unlimited product rows with "+ Add Product" button.
+Data Tables:
+Sortable columns (e.g., date, status).
+Action buttons (Edit, Remove, Move to Next Stage).
+Modals: For order details, WIP editing, and filters.
+3.2 Styling Guidelines
+Currency Format: ₹1,234.56 (two decimal places, comma-separated thousands).
+Status Tags: Color-coded (e.g., green for "Dispatched," orange for "WIP").
+Responsive Layout: Grid-based design for desktop and web.
+List-Detail Interface:
+The application shall implement a master/detail layout where the left panel displays a scrollable list of items (e.g., customers, orders, quotations) and the right panel shows detailed information for the selected item. Clicking an item in the left list shall immediately display its details on the right, enabling efficient navigation and editing.
+Search and Filter:
+The left panel shall include a search bar and sortable columns for easy item lookup.
+Detail Panel Actions:
+The right panel shall display all relevant details and provide context-sensitive action buttons (e.g., Edit, Remove, Move to Next Stage).
+Visual Styling:
+The selected item in the left list shall be visually highlighted, and the interface shall use a clean, modern design with color-coded status indicators.
+s
+4. Functional Requirements (Key Updates)
+FR21: The system shall allow unlimited products to be added to a single sales/purchase order.
+FR22: The system shall format all prices as ₹ (INR) with two decimal places.
+FR23: The system shall provide filters in the order history to view purchases, sales, or manufacturing records separately.
+FR24: The desktop app shall sync data with the cloud-hosted backend in real time.
+5. Database Schema
+5.1 Tables
+Products:
+text
+product_code (PK) | name | description | weight | price | quantity | last_updated  
+Orders:
+text
+order_id (PK) | type (sale/purchase) | customer/supplier_id | products (JSON) | status | date | notes 
+Manufacturing:
+text
+batch_number (PK) | raw_materials (JSON) | output (JSON) | status | start_date | end_date  
+6. Security & Deployment
+Single Login: Shared credentials with no role-based access.
+Cloud Security: Data encrypted in transit (HTTPS) and at rest (AES-256).
+Backups: Daily automated cloud backups.
+7. Non-Functional Requirements
+Performance:
+Orders with 100+ products must process in <3 seconds.
+Dashboard loads in <2 seconds.
+Compatibility:
+Desktop App: Windows 10/11.
+Web: Chrome, Firefox, Edge (latest versions).

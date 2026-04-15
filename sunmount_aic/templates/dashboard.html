@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+  <div class="card"><p>Total Inventory Value</p><strong>{{ format_inr(summary.total_inventory_value) }}</strong></div>
+  <div class="card"><p>Total Units</p><strong>{{ summary.total_inventory_units }}</strong></div>
+  <div class="card"><p>Pending Orders</p><strong>{{ summary.pending_orders }}</strong></div>
+  <div class="card"><p>WIP Batches</p><strong>{{ summary.active_wip_batches }}</strong></div>
+</div>
+<section>
+  <h3>Recent Orders</h3>
+  <table>
+    <thead><tr><th>ID</th><th>Type</th><th>Partner</th><th>Stage</th><th>Created</th></tr></thead>
+    <tbody>
+      {% for order in recent_orders %}
+      <tr>
+        <td><a href="/orders/{{ order.order_id }}">{{ order.order_id }}</a></td>
+        <td>{{ order.order_type.value }}</td>
+        <td>{{ order.partner_id }}</td>
+        <td><span class="tag">{{ order.stage.value }}</span></td>
+        <td>{{ order.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}
+

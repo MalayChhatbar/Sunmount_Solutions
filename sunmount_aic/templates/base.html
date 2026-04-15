@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunmount IMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>Sunmount IMS</h1>
+      <a href="/">Dashboard</a>
+      <a href="/products">Products</a>
+      <a href="/partners">Partners</a>
+      <a href="/orders">Orders</a>
+      <a href="/manufacturing">Manufacturing</a>
+      <a href="/history">History</a>
+    </aside>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
+
