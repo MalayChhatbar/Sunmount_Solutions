@@ -25,10 +25,12 @@
           <td>{{ batch.start_date.strftime("%Y-%m-%d %H:%M") }}</td>
           <td>
             {% if batch.status.value == "in_progress" %}
-            <form method="post" action="/manufacturing/{{ batch.batch_number }}/complete" class="inline complete-form">
+            <form method="post" action="/manufacturing/{{ batch.batch_number }}/complete" class="panel complete-form" data-batch="{{ batch.batch_number }}">
               <input name="notes" placeholder="Completion note" />
-              <input type="text" name="outputs_json" placeholder='[{"product_code":"X","quantity":10}]' required />
-              <button type="submit">Complete</button>
+              <div class="output-lines" id="output-lines-{{ loop.index }}"></div>
+              <button type="button" onclick="addOutputLine('output-lines-{{ loop.index }}')">+ Add Output Product</button>
+              <input type="hidden" name="outputs_json" class="outputs-json-field" />
+              <button type="submit">Complete Batch</button>
             </form>
             {% else %}
             Completed

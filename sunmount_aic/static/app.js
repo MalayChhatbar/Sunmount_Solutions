@@ -30,9 +30,42 @@ function addRawLine() {
   target.appendChild(row);
 }
 
+function addOutputLine(containerId) {
+  const target = document.getElementById(containerId);
+  if (!target) return;
+  const row = document.createElement("div");
+  row.className = "grid line-row";
+  row.innerHTML = `
+    <select class="output-product">${optionListHtml()}</select>
+    <input class="output-qty" type="number" min="1" value="1" />
+    <button type="button" onclick="this.parentElement.remove()">Remove</button>
+  `;
+  target.appendChild(row);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   addOrderLine();
   addRawLine();
+
+  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+  const ws = new WebSocket(`${protocol}//${window.location.host}/ws/events`);
+
+  ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    console.log("Real-time event:", data);
+    // Simple logic: if on certain pages, reload to show new data.
+    // In a more complex app, we'd update specific DOM elements.
+    const path = window.location.pathname;
+    if (
+      (data.event === "stock_changed" && path === "/products") ||
+      (data.event === "order_created" && path === "/orders") ||
+      (data.event === "order_updated" && path === "/orders") ||
+      (data.event === "wip_started" && path === "/manufacturing") ||
+      (data.event === "wip_completed" && path === "/manufacturing")
+    ) {
+      window.location.reload();
+    }
+  };
 
   const orderForm = document.getElementById("order-form");
   if (orderForm) {
@@ -75,6 +108,26 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("raw_materials_json").value = JSON.stringify(raw);
     });
   }
+
+  // Handle dynamic output rows for manufacturing complete forms
+  document.querySelectorAll(".complete-form").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      const batchId = form.dataset.batch;
+      const rows = [...form.querySelectorAll(".output-lines .line-row")];
+      const outputs = rows
+        .map((row) => ({
+          product_code: row.querySelector(".output-product")?.value,
+          quantity: parseInt(row.querySelector(".output-qty")?.value || "0", 10),
+        }))
+        .filter((item) => item.product_code && item.quantity > 0);
+      if (!outputs.length) {
+        event.preventDefault();
+        alert("Add at least one output product.");
+        return;
+      }
+      form.querySelector(".outputs-json-field").value = JSON.stringify(outputs);
+    });
+  });
 
   const orderSearch = document.getElementById("order-search");
   if (orderSearch) {
