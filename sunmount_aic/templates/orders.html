@@ -11,7 +11,7 @@
          href="/orders/{{ order.order_id }}">
         <strong>#{{ order.order_id }}</strong>
         <span>{{ order.order_type.value }} | {{ order.partner_id }}</span>
-        <span class="tag">{{ order.stage.value }}</span>
+        <span class="tag tag-{{ order.stage.value }}">{{ order.stage.value }}</span>
       </a>
       {% endfor %}
     </div>
@@ -24,11 +24,14 @@
           <option value="sale">Sale</option>
           <option value="purchase">Purchase</option>
         </select>
-        <select name="partner_id">
-          {% for partner in partners %}
-          <option value="{{ partner.partner_id }}">{{ partner.partner_id }} - {{ partner.name }}</option>
-          {% endfor %}
-        </select>
+        <div class="partner-select-box">
+          <input type="text" id="partner-search" placeholder="Search partner..." />
+          <select name="partner_id">
+            {% for partner in partners %}
+            <option value="{{ partner.partner_id }}">{{ partner.partner_id }} - {{ partner.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
       </div>
       <textarea name="notes" placeholder="Notes"></textarea>
       <div id="order-lines"></div>
@@ -40,7 +43,7 @@
     <hr />
     <h3>Selected Order #{{ selected_order.order_id }}</h3>
     <p>Type: {{ selected_order.order_type.value }} | Partner: {{ selected_order.partner_id }}</p>
-    <p>Stage: <span class="tag">{{ selected_order.stage.value }}</span></p>
+    <p>Stage: <span class="tag tag-{{ selected_order.stage.value }}">{{ selected_order.stage.value }}</span></p>
     <table>
       <thead><tr><th>Product</th><th>Quantity</th><th>Unit Price</th></tr></thead>
       <tbody>
@@ -71,4 +74,3 @@
 window.PRODUCT_CODES = [{% for p in products %}"{{ p.product_code }}"{% if not loop.last %},{% endif %}{% endfor %}];
 </script>
 {% endblock %}
-

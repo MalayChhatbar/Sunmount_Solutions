@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Sunmount IMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #0b1f3a;
+    }
+    .login-card {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 12px;
+      width: 360px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    .error { color: #dc2626; margin-bottom: 1rem; font-size: 0.9rem; font-weight: 600; }
+    .hint { 
+      background: #f0f9ff; 
+      border: 1px solid #bae6fd; 
+      padding: 0.75rem; 
+      border-radius: 8px; 
+      font-size: 0.85rem; 
+      margin-bottom: 1.5rem;
+      color: #0369a1;
+    }
+    .hint code { font-weight: bold; font-family: monospace; background: #e0f2fe; padding: 0.1rem 0.3rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <h2 style="margin-top: 0;">Sunmount IMS</h2>
+      <p style="color: #64748b; margin-bottom: 1.5rem;">Internal Inventory Management</p>
+      
+      <div class="hint">
+        Shared Password: <code>aic-sunmount-2026</code>
+      </div>
+
+      {% if request.query_params.get("error") %}
+      <p class="error">Invalid password. Please try again.</p>
+      {% endif %}
+
+      <form method="post" action="/login">
+        <input type="password" name="password" placeholder="Enter Password" required autofocus 
+               style="width: 100%; padding: 0.75rem; margin-bottom: 1rem; border: 1px solid #cbd5e1; border-radius: 8px;" />
+        <button type="submit" style="width: 100%; padding: 0.75rem; background: #166534; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+          Sign In
+        </button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

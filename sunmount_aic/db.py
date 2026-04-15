@@ -1,3 +1,4 @@
+from contextlib import contextmanager
 from pathlib import Path
 
 from sqlmodel import Session, SQLModel, create_engine
@@ -14,7 +15,14 @@ def create_db_and_tables() -> None:
     SQLModel.metadata.create_all(engine)
 
 
-def get_session():
+def get_session_gen():
+    """Raw generator for FastAPI Depends."""
     with Session(engine) as session:
         yield session
 
+
+@contextmanager
+def get_session():
+    """Context manager for use in scripts (with get_session() as s:)."""
+    with Session(engine) as session:
+        yield session

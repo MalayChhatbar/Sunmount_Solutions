@@ -21,7 +21,7 @@
         {% for batch in batches %}
         <tr>
           <td>{{ batch.batch_number }}</td>
-          <td><span class="tag">{{ batch.status.value }}</span></td>
+          <td><span class="tag tag-{{ batch.status.value }}">{{ batch.status.value }}</span></td>
           <td>{{ batch.start_date.strftime("%Y-%m-%d %H:%M") }}</td>
           <td>
             {% if batch.status.value == "in_progress" %}
@@ -46,4 +46,3 @@
 window.PRODUCT_CODES = [{% for p in products %}"{{ p.product_code }}"{% if not loop.last %},{% endif %}{% endfor %}];
 </script>
 {% endblock %}
-

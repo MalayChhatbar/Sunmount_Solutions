@@ -17,7 +17,7 @@
         <td><a href="/orders/{{ order.order_id }}">{{ order.order_id }}</a></td>
         <td>{{ order.order_type.value }}</td>
         <td>{{ order.partner_id }}</td>
-        <td><span class="tag">{{ order.stage.value }}</span></td>
+        <td><span class="tag tag-{{ order.stage.value }}">{{ order.stage.value }}</span></td>
         <td>{{ order.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
       </tr>
       {% endfor %}

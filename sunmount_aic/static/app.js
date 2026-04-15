@@ -129,6 +129,22 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  const partnerSearch = document.getElementById("partner-search");
+  const partnerSelect = document.querySelector('select[name="partner_id"]');
+  if (partnerSearch && partnerSelect) {
+    partnerSearch.addEventListener("input", () => {
+      const q = partnerSearch.value.toLowerCase().trim();
+      [...partnerSelect.options].forEach((opt) => {
+        const text = opt.textContent.toLowerCase();
+        opt.style.display = text.includes(q) ? "" : "none";
+        if (text.includes(q) && !opt.disabled) {
+           // auto-select first match for speed
+           // partnerSelect.value = opt.value; 
+        }
+      });
+    });
+  }
+
   const orderSearch = document.getElementById("order-search");
   if (orderSearch) {
     orderSearch.addEventListener("input", () => {
